@@ -1,33 +1,13 @@
 public class TicTacToeApp {
 
-    static char[][] board = {
-        {'-', '-', '-'},
-        {'-', '-', '-'},
-        {'-', '-', '-'}
-    };
+    static char[][] board = new char[3][3];
 
     public static void main(String[] args) {
-        System.out.println(isValidMove(1, 2)); // example test
+        placeMove(0, 0, 'X');
+        System.out.println(board[0][0]);
     }
 
-    /**
-     * Checks if the given row and column are within bounds
-     * and if the target cell is empty.
-     * Input: row, column
-     * Output: true if valid, false otherwise
-     */
-    static boolean isValidMove(int row, int col) {
-
-        // Check bounds
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-
-        // Check if cell is empty
-        if (board[row][col] == '-') {
-            return true;
-        }
-
-        return false;
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
