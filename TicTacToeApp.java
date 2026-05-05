@@ -1,33 +1,27 @@
-import java.util.Scanner;
-
 public class TicTacToeApp {
 
     public static void main(String[] args) {
-        int slot = getUserSlot();
-        System.out.println("Slot entered: " + slot);
+        int slot = 7;
+
+        System.out.println("Row: " + getRowFromSlot(slot));
+        System.out.println("Column: " + getColFromSlot(slot));
     }
 
-    static int getUserSlot() {
-        Scanner scanner = new Scanner(System.in);
-        int slot;
+    /**
+     * Converts slot number into row index using zero-based indexing.
+     * Input: Slot number (1-9)
+     * Output: Row index (0-2)
+     */
+    static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3;
+    }
 
-        while (true) {
-            System.out.print("Enter a slot number (1-9): ");
-
-            if (scanner.hasNextInt()) {
-                slot = scanner.nextInt();
-
-                if (slot >= 1 && slot <= 9) {
-                    break; // valid input
-                } else {
-                    System.out.println("Invalid input! Please enter a number between 1 and 9.");
-                }
-            } else {
-                System.out.println("Invalid input! Please enter a valid integer.");
-                scanner.next(); // clear invalid input
-            }
-        }
-
-        return slot;
+    /**
+     * Converts slot number into column index using zero-based indexing.
+     * Input: Slot number (1-9)
+     * Output: Column index (0-2)
+     */
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3;
     }
 }
